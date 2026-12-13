@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -10,6 +11,10 @@ BarWidget {
     ? root.bar.shell.serviceFor("pnkm0nk.omodoro") : null
 
   readonly property bool showingSeconds: root.service && root.service.timerRunning && root.service.showSecondsInBar
+  readonly property string countdownText: root.service && root.service.label.length >= 2
+    ? root.service.label.slice(1, -1) : ""
+  readonly property var verticalCountdownLines: countdownText.indexOf(":") !== -1
+    ? countdownText.split(":") : (countdownText !== "" ? [countdownText] : [])
   readonly property Item activeWidget: showingSeconds ? secondsButton : iconButton
 
   function injectPanel() {
@@ -46,12 +51,12 @@ BarWidget {
   }
 
   function getIconForegroundColor() {
-    if (!root.service || !root.service.timerRunning) return root.bar ? root.bar.barForeground : Color.foreground
+    if (!root.service || !root.service.timerRunning) return root.bar ? root.bar.barForeground : Commons.Color.foreground
     switch (root.service.currentMode) {
-      case "work": return root.bar ? root.bar.urgent : Color.urgent
+      case "work": return root.bar ? root.bar.urgent : Commons.Color.urgent
       case "shortBreak":
-      case "longBreak": return Color.accent
-      default: return root.bar ? root.bar.barForeground : Color.foreground
+      case "longBreak": return Commons.Color.accent
+      default: return root.bar ? root.bar.barForeground : Commons.Color.foreground
     }
   }
 
@@ -104,12 +109,15 @@ BarWidget {
     anchors.fill: parent
     visible: root.showingSeconds
     bar: root.bar
-    // Hidden label exists only to drive implicitWidth, so the bar reflows
-    // neighboring widgets as the countdown text changes width.
-    text: root.service ? root.service.label : ""
+    // Hidden label exists only to drive implicitWidth on horizontal bars, so
+    // the bar reflows neighboring widgets as the countdown text changes width.
+    text: root.vertical ? "" : (root.service ? root.service.label : "")
     labelVisible: false
-    hasVisualContent: text !== ""
-    horizontalMargin: 4
+    hasVisualContent: root.vertical ? root.verticalCountdownLines.length > 0 : text !== ""
+    fixedWidth: root.vertical ? root.barSize : -1
+    fixedHeight: root.vertical ? root.verticalCountdownLines.length * Style.bar.iconSlot : -1
+    horizontalMargin: root.vertical ? 0 : 4
+    verticalPadding: root.vertical ? 4 : 6
     tooltipText: "Omodoro"
 
     onPressed: function(b) {
@@ -119,6 +127,7 @@ BarWidget {
     }
 
     Row {
+      visible: !root.vertical
       anchors.centerIn: parent
 
       Text {
@@ -129,7 +138,7 @@ BarWidget {
         renderType: Text.NativeRendering
       }
       Text {
-        text: root.service ? root.service.label.slice(1, -1) : ""
+        text: root.countdownText
         font.family: secondsButton.fontFamily
         font.pixelSize: Style.bar.iconFont
         color: root.getIconForegroundColor()
@@ -141,6 +150,29 @@ BarWidget {
         font.pixelSize: Style.bar.iconFont
         color: secondsButton.foreground
         renderType: Text.NativeRendering
+      }
+    }
+
+    Column {
+      visible: root.vertical
+      anchors.centerIn: parent
+      spacing: 0
+
+      Repeater {
+        model: root.verticalCountdownLines
+
+        Text {
+          required property string modelData
+          width: secondsButton.width
+          height: Style.bar.iconSlot
+          text: modelData
+          font.family: secondsButton.fontFamily
+          font.pixelSize: Style.bar.iconFont
+          color: root.getIconForegroundColor()
+          renderType: Text.NativeRendering
+          horizontalAlignment: Text.AlignHCenter
+          verticalAlignment: Text.AlignVCenter
+        }
       }
     }
   }

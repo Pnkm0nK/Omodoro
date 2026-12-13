@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -100,7 +101,7 @@ Panel {
 
             Text {
               text: "\ue001"
-              color: root.bar ? root.bar.foreground : Color.foreground
+              color: root.bar ? root.bar.foreground : Commons.Color.foreground
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.heading
               anchors.verticalCenter: parent.verticalCenter
@@ -108,7 +109,7 @@ Panel {
 
             Text {
               text: "Omodoro"
-              color: root.bar ? root.bar.foreground : Color.foreground
+              color: root.bar ? root.bar.foreground : Commons.Color.foreground
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.heading
               font.bold: true
@@ -125,7 +126,7 @@ Panel {
             Button {
               iconText: root.service.showStats ? "\uf00d" : "\uebe2"
               tooltipText: root.service.showStats ? "Back to timer" : "Statistics"
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 if (root.service.showStats) {
                   root.service.showStats = false
@@ -139,7 +140,7 @@ Panel {
             Button {
               iconText: root.service.showSettings ? "\uf00d" : "\ueb52"
               tooltipText: root.service.showSettings ? "Back to timer" : "Settings"
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 if (root.service.showSettings) {
                   root.service.showSettings = false
@@ -152,7 +153,7 @@ Panel {
           }
         }
 
-        PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+        PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
         Column {
           id: timerView
@@ -175,7 +176,7 @@ Panel {
                 Text {
                   anchors.horizontalCenter: parent.horizontalCenter
                   text: root.service.getLogoForMode(root.service.currentMode)
-                  color: root.bar ? root.bar.foreground : Color.foreground
+                  color: root.bar ? root.bar.foreground : Commons.Color.foreground
                   font.family: root.bar ? root.bar.fontFamily : Style.font.family
                   font.pixelSize: Style.font.display
                 }
@@ -183,7 +184,7 @@ Panel {
                 Text {
                   anchors.horizontalCenter: parent.horizontalCenter
                   text: root.service.format_time(root.service.timeLeft)
-                  color: root.bar ? root.bar.foreground : Color.foreground
+                  color: root.bar ? root.bar.foreground : Commons.Color.foreground
                   font.family: root.bar ? root.bar.fontFamily : Style.font.family
                   font.pixelSize: 48
                   font.bold: true
@@ -212,7 +213,7 @@ Panel {
                   anchors.verticalCenter: parent.verticalCenter
                   height: parent.height
                   radius: parent.radius
-                  color: root.bar ? root.bar.foreground : Color.foreground
+                  color: root.bar ? root.bar.foreground : Commons.Color.foreground
                   width: {
                     var total = root.service.getTimeForMode(root.service.currentMode)
                     if (total <= 0) return 0
@@ -248,14 +249,14 @@ Panel {
                 height: activeTimerTagText.implicitHeight + Style.space(4)
                 width: visible ? (activeTimerTagText.implicitWidth + Style.space(10)) : 0
                 radius: Style.space(4)
-                color: Util.alpha(Color.accent, 0.18)
+                color: Util.alpha(Commons.Color.accent, 0.18)
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {
                   id: activeTimerTagText
                   anchors.centerIn: parent
                   text: timerMessageContainer.activeParsedTask.tag
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: root.bar ? root.bar.fontFamily : Style.font.family
                   font.pixelSize: Style.font.caption
                   font.bold: true
@@ -270,7 +271,7 @@ Panel {
                 )
                 horizontalAlignment: Text.AlignHCenter
                 text: timerMessageContainer.activeParsedTask.cleanName
-                color: root.bar ? Qt.darker(root.bar.foreground, 1.3) : Color.muted
+                color: root.bar ? Qt.darker(root.bar.foreground, 1.3) : Commons.Color.muted
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 elide: Text.ElideRight
                 font.pixelSize: Style.font.subtitle
@@ -305,25 +306,25 @@ Panel {
               Button {
                 iconText: "\uf1da"
                 tooltipText: "Reset"
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 onClicked: root.service.timeLeft = root.service.getTimeForMode(root.service.currentMode)
               }
               Button {
                 iconText: root.service.timerRunning ? "\uead1" : "\ueb2c"
                 tooltipText: root.service.timerRunning ? "Pause" : "Start"
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 onClicked: root.service.timerRunning = !root.service.timerRunning
               }
               Button {
                 iconText: "\udb83\udf27"
                 tooltipText: "Skip"
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 onClicked: root.service.nextMode()
               }
               Button {
                 text: "+1m"
                 tooltipText: "Add 1 minute"
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 onClicked: root.service.timeLeft += 60
               }
             }
@@ -347,16 +348,16 @@ Panel {
                   height: Style.space(8)
                   radius: width / 2
                   color: index < (root.service.completedSessions % root.service.longBreakInterval)
-                    ? (root.bar ? root.bar.foreground : Color.foreground)
+                    ? (root.bar ? root.bar.foreground : Commons.Color.foreground)
                     : "transparent"
-                  border.color: root.bar ? root.bar.foreground : Color.foreground
+                  border.color: root.bar ? root.bar.foreground : Commons.Color.foreground
                   border.width: 1
                 }
               }
             }
           }
 
-          PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+          PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
           Item {
             width: parent.width
@@ -371,7 +372,7 @@ Panel {
 
               PanelSectionHeader {
                 text: "TASKS"
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -382,7 +383,7 @@ Panel {
               anchors.rightMargin: Style.space(12)
               anchors.verticalCenter: parent.verticalCenter
               iconText: root.service.showTasks ? "\ueaa1" : "\uea9a"
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: root.service.showTasks = !root.service.showTasks
             }
           }
@@ -437,7 +438,7 @@ Panel {
                           ? (root.bar ? Qt.rgba(root.bar.foreground.r, root.bar.foreground.g, root.bar.foreground.b, 0.15) : Qt.rgba(1, 1, 1, 0.15))
                           : (dragArea.containsMouse ? (root.bar ? Qt.rgba(root.bar.foreground.r, root.bar.foreground.g, root.bar.foreground.b, 0.05) : Qt.rgba(1, 1, 1, 0.05)) : "transparent")
                         radius: Style.space(4)
-                        border.color: dragArea.isDragging ? (root.bar ? root.bar.foreground : Color.foreground) : "transparent"
+                        border.color: dragArea.isDragging ? (root.bar ? root.bar.foreground : Commons.Color.foreground) : "transparent"
                         border.width: dragArea.isDragging ? 1 : 0
                       }
 
@@ -545,7 +546,7 @@ Panel {
                         Text {
                           id: dragHandle
                           text: "⠿"
-                          color: root.bar ? Qt.darker(root.bar.foreground, 1.5) : Color.muted
+                          color: root.bar ? Qt.darker(root.bar.foreground, 1.5) : Commons.Color.muted
                           font.family: root.bar ? root.bar.fontFamily : Style.font.family
                           font.pixelSize: Style.font.body
                           anchors.verticalCenter: parent.verticalCenter
@@ -557,9 +558,9 @@ Panel {
                           iconText: done ? "\uf00c" : "\uf10c"
                           tooltipText: done ? "Mark incomplete" : "Mark completed"
                           foreground: done
-                            ? Color.accent
-                            : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Color.muted)
-                          hoverColor: Color.accent
+                            ? Commons.Color.accent
+                            : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Commons.Color.muted)
+                          hoverColor: Commons.Color.accent
                           anchors.verticalCenter: parent.verticalCenter
                           onClicked: root.service.toggleTaskDone(index)
                         }
@@ -570,14 +571,14 @@ Panel {
                           height: taskTagLabel.implicitHeight + Style.space(4)
                           width: visible ? (taskTagLabel.implicitWidth + Style.space(10)) : 0
                           radius: Style.space(3)
-                          color: Util.alpha(Color.accent, 0.16)
+                          color: Util.alpha(Commons.Color.accent, 0.16)
                           anchors.verticalCenter: parent.verticalCenter
 
                           Text {
                             id: taskTagLabel
                             anchors.centerIn: parent
                             text: delegateRoot.parsedTask.tag
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.family: root.bar ? root.bar.fontFamily : Style.font.family
                             font.pixelSize: Style.font.caption
                             font.bold: true
@@ -588,8 +589,8 @@ Panel {
                           id: taskNameText
                           text: delegateRoot.parsedTask.cleanName
                           color: done
-                            ? (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Color.muted)
-                            : (root.bar ? root.bar.foreground : Color.foreground)
+                            ? (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Commons.Color.muted)
+                            : (root.bar ? root.bar.foreground : Commons.Color.foreground)
                           font.family: root.bar ? root.bar.fontFamily : Style.font.family
                           font.pixelSize: Style.font.body
                           font.strikeout: done
@@ -605,8 +606,8 @@ Panel {
                           id: taskProgress
                           text: completed + "/" + estimated
                           color: completed > estimated
-                            ? Color.urgent
-                            : (done ? Color.accent : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Color.muted))
+                            ? Commons.Color.urgent
+                            : (done ? Commons.Color.accent : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Commons.Color.muted))
                           font.family: root.bar ? root.bar.fontFamily : Style.font.family
                           font.pixelSize: Style.font.bodySmall
                           font.bold: completed > estimated || done
@@ -618,7 +619,7 @@ Panel {
                           iconText: "\uf068"
                           tooltipText: "Decrease estimate"
                           enabled: estimated > 1
-                          foreground: root.bar ? root.bar.foreground : Color.foreground
+                          foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                           anchors.verticalCenter: parent.verticalCenter
                           onClicked: root.service.adjustTaskEstimate(index, -1)
                         }
@@ -627,7 +628,7 @@ Panel {
                           id: taskIncBtn
                           iconText: "\uf067"
                           tooltipText: "Increase estimate"
-                          foreground: root.bar ? root.bar.foreground : Color.foreground
+                          foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                           anchors.verticalCenter: parent.verticalCenter
                           onClicked: root.service.adjustTaskEstimate(index, 1)
                         }
@@ -636,8 +637,8 @@ Panel {
                           id: taskDelBtn
                           iconText: "✕"
                           tooltipText: "Remove from list"
-                          foreground: root.bar ? root.bar.foreground : Color.foreground
-                          hoverColor: Color.urgent
+                          foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
+                          hoverColor: Commons.Color.urgent
                           anchors.verticalCenter: parent.verticalCenter
                           onClicked: root.service.removeTask(index)
                         }
@@ -671,7 +672,7 @@ Panel {
                   id: taskNameField
                   width: parent.width - taskEstField.width - addTaskBtn.width - parent.spacing * 3
                   placeholderText: "New task (e.g. #dev Fix bug)"
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   Keys.onReturnPressed: {
                     root.service.addTask(taskNameField.text, taskEstField.value)
                     taskNameField.text = ""
@@ -693,7 +694,7 @@ Panel {
                   value: 4
                   from: 1
                   to: 20
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   fieldWidth: Style.space(56)
                   onModified: function(v) { value = v }
                 }
@@ -702,7 +703,7 @@ Panel {
                   id: addTaskBtn
                   iconText: "\uf067"
                   tooltipText: "Add task"
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   anchors.verticalCenter: parent.verticalCenter
                   onClicked: {
                     root.service.addTask(taskNameField.text, taskEstField.value)
@@ -721,8 +722,8 @@ Panel {
           width: parent.width
           spacing: Style.space(12)
 
-          readonly property color fgColor: root.bar ? root.bar.foreground : Color.foreground
-          readonly property color mutedColor: root.bar ? Qt.darker(root.bar.foreground, 1.5) : Color.muted
+          readonly property color fgColor: root.bar ? root.bar.foreground : Commons.Color.foreground
+          readonly property color mutedColor: root.bar ? Qt.darker(root.bar.foreground, 1.5) : Commons.Color.muted
           readonly property string fontFam: root.bar ? root.bar.fontFamily : Style.font.family
           property var hoveredDay: null
           property int hoveredBreakdownIdx: -1
@@ -743,7 +744,7 @@ Panel {
           function segmentColorForIndex(idx) {
             var alphas = [1.0, 0.78, 0.58, 0.42, 0.30, 0.22, 0.16]
             var a = alphas[Math.min(idx, alphas.length - 1)]
-            return Util.alpha(Color.accent, a)
+            return Util.alpha(Commons.Color.accent, a)
           }
 
           function formatDurationCompact(mins) {
@@ -757,10 +758,10 @@ Panel {
           function cellColorForLevel(level, isFuture) {
             if (isFuture) return "transparent"
             switch (level) {
-              case 1: return Util.alpha(Color.accent, 0.28)
-              case 2: return Util.alpha(Color.accent, 0.50)
-              case 3: return Util.alpha(Color.accent, 0.75)
-              case 4: return Color.accent
+              case 1: return Util.alpha(Commons.Color.accent, 0.28)
+              case 2: return Util.alpha(Commons.Color.accent, 0.50)
+              case 3: return Util.alpha(Commons.Color.accent, 0.75)
+              case 4: return Commons.Color.accent
               default: return Util.alpha(statsView.fgColor, 0.08)
             }
           }
@@ -785,11 +786,11 @@ Panel {
               height: todayStatCol.implicitHeight + Style.space(16)
               radius: Style.space(6)
               color: root.service.todayPomodoros > 0
-                ? Util.alpha(Color.accent, 0.08)
+                ? Util.alpha(Commons.Color.accent, 0.08)
                 : Util.alpha(statsView.fgColor, 0.04)
               border.width: 1
               border.color: root.service.todayPomodoros > 0
-                ? Util.alpha(Color.accent, 0.28)
+                ? Util.alpha(Commons.Color.accent, 0.28)
                 : Util.alpha(statsView.fgColor, 0.10)
 
               Column {
@@ -814,7 +815,7 @@ Panel {
 
                   Text {
                     text: String(root.service.todayPomodoros)
-                    color: root.service.todayPomodoros > 0 ? Color.accent : statsView.fgColor
+                    color: root.service.todayPomodoros > 0 ? Commons.Color.accent : statsView.fgColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.heading
                     font.bold: true
@@ -824,7 +825,7 @@ Panel {
                   Text {
                     id: todayGlyph
                     text: "\ue001"
-                    color: root.service.todayPomodoros > 0 ? Color.accent : statsView.mutedColor
+                    color: root.service.todayPomodoros > 0 ? Commons.Color.accent : statsView.mutedColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.body
                   }
@@ -904,11 +905,11 @@ Panel {
               height: todayStatCol.implicitHeight + Style.space(16)
               radius: Style.space(6)
               color: root.service.streakDays > 0
-                ? Util.alpha(Color.accent, 0.08)
+                ? Util.alpha(Commons.Color.accent, 0.08)
                 : Util.alpha(statsView.fgColor, 0.04)
               border.width: 1
               border.color: root.service.streakDays > 0
-                ? Util.alpha(Color.accent, 0.28)
+                ? Util.alpha(Commons.Color.accent, 0.28)
                 : Util.alpha(statsView.fgColor, 0.10)
 
               Column {
@@ -932,7 +933,7 @@ Panel {
 
                   Text {
                     text: String(root.service.streakDays)
-                    color: root.service.streakDays > 0 ? Color.accent : statsView.fgColor
+                    color: root.service.streakDays > 0 ? Commons.Color.accent : statsView.fgColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.heading
                     font.bold: true
@@ -942,7 +943,7 @@ Panel {
                   Text {
                     id: streakGlyph
                     text: "\udb80\ude38"
-                    color: root.service.streakDays > 0 ? Color.accent : statsView.mutedColor
+                    color: root.service.streakDays > 0 ? Commons.Color.accent : statsView.mutedColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.body
                   }
@@ -1175,11 +1176,11 @@ Panel {
                 width: queueBadgeText.implicitWidth + Style.space(12)
                 radius: height / 2
                 color: statsView.taskStats.velocity.activeDoneCount === statsView.taskStats.velocity.activeTotalCount
-                  ? Util.alpha(Color.accent, 0.22)
+                  ? Util.alpha(Commons.Color.accent, 0.22)
                   : Util.alpha(statsView.fgColor, 0.08)
                 border.width: 1
                 border.color: statsView.taskStats.velocity.activeDoneCount === statsView.taskStats.velocity.activeTotalCount
-                  ? Util.alpha(Color.accent, 0.55)
+                  ? Util.alpha(Commons.Color.accent, 0.55)
                   : Util.alpha(statsView.fgColor, 0.16)
 
                 Text {
@@ -1187,7 +1188,7 @@ Panel {
                   anchors.centerIn: parent
                   text: statsView.taskStats.velocity.activeDoneCount + "/" + statsView.taskStats.velocity.activeTotalCount + " queue (" + statsView.taskStats.velocity.activeClearPct + "%)"
                   color: statsView.taskStats.velocity.activeDoneCount === statsView.taskStats.velocity.activeTotalCount
-                    ? Color.accent
+                    ? Commons.Color.accent
                     : statsView.fgColor
                   font.family: statsView.fontFam
                   font.pixelSize: Style.font.caption
@@ -1202,11 +1203,11 @@ Panel {
               height: rewardRow.implicitHeight + Style.space(16)
               radius: Style.space(6)
               color: statsView.taskStats.velocity.completedThisWeek > 0
-                ? Util.alpha(Color.accent, 0.10)
+                ? Util.alpha(Commons.Color.accent, 0.10)
                 : Util.alpha(statsView.fgColor, 0.05)
               border.width: 1
               border.color: statsView.taskStats.velocity.completedThisWeek > 0
-                ? Util.alpha(Color.accent, 0.30)
+                ? Util.alpha(Commons.Color.accent, 0.30)
                 : Util.alpha(statsView.fgColor, 0.12)
 
               Row {
@@ -1223,7 +1224,7 @@ Panel {
                   height: Style.space(32)
                   radius: Style.space(6)
                   color: statsView.taskStats.velocity.completedThisWeek > 0
-                    ? Util.alpha(Color.accent, 0.22)
+                    ? Util.alpha(Commons.Color.accent, 0.22)
                     : Util.alpha(statsView.fgColor, 0.10)
                   anchors.verticalCenter: parent.verticalCenter
 
@@ -1232,7 +1233,7 @@ Panel {
                     text: (statsView.taskStats.velocity.activeTotalCount > 0 && statsView.taskStats.velocity.activeDoneCount === statsView.taskStats.velocity.activeTotalCount)
                       ? "\uf091"
                       : (statsView.taskStats.velocity.completedThisWeek > 0 ? "\uf00c" : "\uf0ae")
-                    color: statsView.taskStats.velocity.completedThisWeek > 0 ? Color.accent : statsView.fgColor
+                    color: statsView.taskStats.velocity.completedThisWeek > 0 ? Commons.Color.accent : statsView.fgColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.title
                   }
@@ -1297,7 +1298,7 @@ Panel {
 
                   Text {
                     text: statsView.taskStats.velocity.completedThisWeek + " \uf00c"
-                    color: statsView.taskStats.velocity.completedThisWeek > 0 ? Color.accent : statsView.fgColor
+                    color: statsView.taskStats.velocity.completedThisWeek > 0 ? Commons.Color.accent : statsView.fgColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.heading
                     font.bold: true
@@ -1310,7 +1311,7 @@ Panel {
                       if (d < 0) return d + " vs last week"
                       return statsView.taskStats.velocity.pomodorosThisWeek + " \ue001 this week"
                     }
-                    color: statsView.taskStats.velocity.weekDelta > 0 ? Color.accent : statsView.mutedColor
+                    color: statsView.taskStats.velocity.weekDelta > 0 ? Commons.Color.accent : statsView.mutedColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.caption
                     elide: Text.ElideRight
@@ -1397,10 +1398,10 @@ Panel {
                         height: Style.space(16)
                         radius: Style.space(4)
                         color: modelData.tasksDone > 0
-                          ? Util.alpha(Color.accent, Math.min(1.0, 0.35 + modelData.tasksDone * 0.22))
+                          ? Util.alpha(Commons.Color.accent, Math.min(1.0, 0.35 + modelData.tasksDone * 0.22))
                           : (modelData.pomodoros > 0 ? Util.alpha(statsView.fgColor, 0.14) : Util.alpha(statsView.fgColor, 0.05))
                         border.width: modelData.isToday ? 1 : 0
-                        border.color: modelData.tasksDone > 0 ? Color.accent : Util.alpha(statsView.fgColor, 0.5)
+                        border.color: modelData.tasksDone > 0 ? Commons.Color.accent : Util.alpha(statsView.fgColor, 0.5)
 
                         Text {
                           anchors.centerIn: parent
@@ -1465,18 +1466,18 @@ Panel {
                   width: tasksTabLabel.implicitWidth + Style.space(14)
                   radius: height / 2
                   color: root.service.breakdownMode === "tasks"
-                    ? Util.alpha(Color.accent, 0.22)
+                    ? Util.alpha(Commons.Color.accent, 0.22)
                     : Util.alpha(statsView.fgColor, 0.06)
                   border.width: 1
                   border.color: root.service.breakdownMode === "tasks"
-                    ? Util.alpha(Color.accent, 0.55)
+                    ? Util.alpha(Commons.Color.accent, 0.55)
                     : "transparent"
 
                   Text {
                     id: tasksTabLabel
                     anchors.centerIn: parent
                     text: "By Task"
-                    color: root.service.breakdownMode === "tasks" ? Color.accent : statsView.mutedColor
+                    color: root.service.breakdownMode === "tasks" ? Commons.Color.accent : statsView.mutedColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.caption
                     font.bold: root.service.breakdownMode === "tasks"
@@ -1494,18 +1495,18 @@ Panel {
                   width: tagsTabLabel.implicitWidth + Style.space(14)
                   radius: height / 2
                   color: root.service.breakdownMode === "tags"
-                    ? Util.alpha(Color.accent, 0.22)
+                    ? Util.alpha(Commons.Color.accent, 0.22)
                     : Util.alpha(statsView.fgColor, 0.06)
                   border.width: 1
                   border.color: root.service.breakdownMode === "tags"
-                    ? Util.alpha(Color.accent, 0.55)
+                    ? Util.alpha(Commons.Color.accent, 0.55)
                     : "transparent"
 
                   Text {
                     id: tagsTabLabel
                     anchors.centerIn: parent
                     text: "By Tag"
-                    color: root.service.breakdownMode === "tags" ? Color.accent : statsView.mutedColor
+                    color: root.service.breakdownMode === "tags" ? Commons.Color.accent : statsView.mutedColor
                     font.family: statsView.fontFam
                     font.pixelSize: Style.font.caption
                     font.bold: root.service.breakdownMode === "tags"
@@ -1651,14 +1652,14 @@ Panel {
                         height: rowTagChipText.implicitHeight + Style.space(2)
                         width: visible ? (rowTagChipText.implicitWidth + Style.space(8)) : 0
                         radius: Style.space(3)
-                        color: Util.alpha(Color.accent, 0.15)
+                        color: Util.alpha(Commons.Color.accent, 0.15)
                         anchors.verticalCenter: parent.verticalCenter
 
                         Text {
                           id: rowTagChipText
                           anchors.centerIn: parent
                           text: barRowItem.modelData.tag
-                          color: Color.accent
+                          color: Commons.Color.accent
                           font.family: statsView.fontFam
                           font.pixelSize: Style.font.caption
                           font.bold: true
@@ -1773,7 +1774,7 @@ Panel {
 
           PanelSectionHeader {
             text: "PRESET"
-            foreground: root.bar ? root.bar.foreground : Color.foreground
+            foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
             fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
             leftPadding: Style.space(16)
           }
@@ -1785,7 +1786,7 @@ Panel {
             ButtonGroup {
               id: presetGroup
               anchors.horizontalCenter: parent.horizontalCenter
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               value: root.service.selectedPreset
               options: [
                 { value: "classic", label: "25/5/15" },
@@ -1807,7 +1808,7 @@ Panel {
 
             PanelSectionHeader {
               text: "CUSTOM DURATIONS"
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
             }
 
@@ -1819,7 +1820,7 @@ Panel {
                 value: Math.round(root.service.workTime / 60)
                 from: 1
                 to: 120
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 fieldWidth: Style.space(70)
                 onModified: function(v) {
                   root.service.workTime = v * 60
@@ -1835,7 +1836,7 @@ Panel {
                 value: Math.round(root.service.shortBreakTime / 60)
                 from: 1
                 to: 30
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 fieldWidth: Style.space(70)
                 onModified: function(v) {
                   root.service.shortBreakTime = v * 60
@@ -1851,7 +1852,7 @@ Panel {
                 value: Math.round(root.service.longBreakTime / 60)
                 from: 1
                 to: 60
-                foreground: root.bar ? root.bar.foreground : Color.foreground
+                foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                 fieldWidth: Style.space(70)
                 onModified: function(v) {
                   root.service.longBreakTime = v * 60
@@ -1864,7 +1865,7 @@ Panel {
             }
           }
 
-          PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+          PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
           Item {
             width: parent.width
@@ -1878,7 +1879,7 @@ Panel {
               value: root.service.longBreakInterval
               from: 1
               to: 10
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fieldWidth: Style.space(70)
               onModified: function(v) {
                 root.service.longBreakInterval = v
@@ -1887,11 +1888,11 @@ Panel {
             }
           }
 
-          PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+          PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
           PanelSectionHeader {
             text: "TOGGLES"
-            foreground: root.bar ? root.bar.foreground : Color.foreground
+            foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
             fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
             leftPadding: Style.space(16)
           }
@@ -1906,7 +1907,7 @@ Panel {
               label: "Auto-start work"
               description: "Automatically begin work sessions after breaks"
               checked: root.service.autoStartWork
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 root.service.autoStartWork = !root.service.autoStartWork
                 root.service.saveState()
@@ -1918,7 +1919,7 @@ Panel {
               label: "Auto-start breaks"
               description: "Automatically begin breaks after work sessions"
               checked: root.service.autoStartBreak
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 root.service.autoStartBreak = !root.service.autoStartBreak
                 root.service.saveState()
@@ -1930,7 +1931,7 @@ Panel {
               label: "Notifications"
               description: "Notify when work sessions and breaks finish"
               checked: root.service.notificationsEnabled
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 root.service.notificationsEnabled = !root.service.notificationsEnabled
                 root.service.saveState()
@@ -1942,7 +1943,7 @@ Panel {
               label: "Show seconds in bar"
               description: "Display [mm:ss] countdown on the bar instead of just minutes"
               checked: root.service.showSecondsInBar
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 root.service.showSecondsInBar = !root.service.showSecondsInBar
                 root.service.saveState()
@@ -1950,7 +1951,7 @@ Panel {
             }
           }
 
-          PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+          PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
           Item {
             id: soundHeader
@@ -1964,8 +1965,8 @@ Panel {
               anchors.verticalCenter: parent.verticalCenter
               text: "SOUND"
               foreground: soundHeaderMouse.containsMouse
-                ? (root.bar ? root.bar.foreground : Color.foreground)
-                : (root.bar ? Qt.darker(root.bar.foreground, 1.2) : Color.muted)
+                ? (root.bar ? root.bar.foreground : Commons.Color.foreground)
+                : (root.bar ? Qt.darker(root.bar.foreground, 1.2) : Commons.Color.muted)
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
             }
 
@@ -1975,8 +1976,8 @@ Panel {
               anchors.verticalCenter: parent.verticalCenter
               text: root.service.showSoundSettings ? "󰅀" : "󰅂"
               color: soundHeaderMouse.containsMouse
-                ? (root.bar ? root.bar.foreground : Color.foreground)
-                : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Color.muted)
+                ? (root.bar ? root.bar.foreground : Commons.Color.foreground)
+                : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Commons.Color.muted)
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
             }
@@ -2005,7 +2006,7 @@ Panel {
               label: "Sound"
               description: "Play a sound when work sessions and breaks finish"
               checked: root.service.soundEnabled
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 root.service.soundEnabled = !root.service.soundEnabled
                 root.service.saveState()
@@ -2017,7 +2018,7 @@ Panel {
               label: "Ticking"
               description: "Play a clock tick every second while the timer runs"
               checked: root.service.tickSoundEnabled
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               onClicked: {
                 root.service.tickSoundEnabled = !root.service.tickSoundEnabled
                 root.service.saveState()
@@ -2030,7 +2031,7 @@ Panel {
 
               Text {
                 text: "Tick sound"
-                color: root.bar ? root.bar.foreground : Color.foreground
+                color: root.bar ? root.bar.foreground : Commons.Color.foreground
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 font.pixelSize: Style.font.bodySmall
               }
@@ -2040,7 +2041,7 @@ Panel {
 
                 ButtonGroup {
                   id: tickSoundGroup
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   value: root.service.tickSoundId
                   options: root.service.tickOptions.map(function(o) { return { value: o.id, label: o.label } })
                   onChanged: function(v) {
@@ -2051,7 +2052,7 @@ Panel {
 
                 Button {
                   iconText: ""
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   tooltipText: "Preview"
                   onClicked: root.service.previewTick()
                 }
@@ -2064,7 +2065,7 @@ Panel {
 
               Text {
                 text: "Break sound"
-                color: root.bar ? root.bar.foreground : Color.foreground
+                color: root.bar ? root.bar.foreground : Commons.Color.foreground
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 font.pixelSize: Style.font.bodySmall
               }
@@ -2074,7 +2075,7 @@ Panel {
 
                 ButtonGroup {
                   id: breakSoundGroup
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   value: root.service.breakSoundId
                   options: root.service.soundOptions.map(function(o) { return { value: o.id, label: o.label } })
                   onChanged: function(v) {
@@ -2085,7 +2086,7 @@ Panel {
 
                 Button {
                   iconText: ""
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   tooltipText: "Preview"
                   onClicked: root.service.previewSound(root.service.breakSoundId)
                 }
@@ -2093,7 +2094,7 @@ Panel {
 
               Text {
                 text: "Back-to-work sound"
-                color: root.bar ? root.bar.foreground : Color.foreground
+                color: root.bar ? root.bar.foreground : Commons.Color.foreground
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 font.pixelSize: Style.font.bodySmall
                 topPadding: Style.space(6)
@@ -2104,7 +2105,7 @@ Panel {
 
                 ButtonGroup {
                   id: workSoundGroup
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   value: root.service.workSoundId
                   options: root.service.soundOptions.map(function(o) { return { value: o.id, label: o.label } })
                   onChanged: function(v) {
@@ -2115,7 +2116,7 @@ Panel {
 
                 Button {
                   iconText: ""
-                  foreground: root.bar ? root.bar.foreground : Color.foreground
+                  foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
                   tooltipText: "Preview"
                   onClicked: root.service.previewSound(root.service.workSoundId)
                 }
@@ -2123,7 +2124,7 @@ Panel {
             }
           }
 
-          PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+          PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
           Item {
             id: shortcutsHeader
@@ -2137,8 +2138,8 @@ Panel {
               anchors.verticalCenter: parent.verticalCenter
               text: "KEYBOARD SHORTCUTS"
               foreground: shortcutsHeaderMouse.containsMouse
-                ? (root.bar ? root.bar.foreground : Color.foreground)
-                : (root.bar ? Qt.darker(root.bar.foreground, 1.2) : Color.muted)
+                ? (root.bar ? root.bar.foreground : Commons.Color.foreground)
+                : (root.bar ? Qt.darker(root.bar.foreground, 1.2) : Commons.Color.muted)
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
             }
 
@@ -2148,8 +2149,8 @@ Panel {
               anchors.verticalCenter: parent.verticalCenter
               text: root.service.showShortcuts ? "󰅀" : "󰅂"
               color: shortcutsHeaderMouse.containsMouse
-                ? (root.bar ? root.bar.foreground : Color.foreground)
-                : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Color.muted)
+                ? (root.bar ? root.bar.foreground : Commons.Color.foreground)
+                : (root.bar ? Qt.darker(root.bar.foreground, 1.4) : Commons.Color.muted)
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
             }
@@ -2190,7 +2191,7 @@ Panel {
                   anchors.left: parent.left
                   anchors.verticalCenter: parent.verticalCenter
                   text: modelData.key
-                  color: root.bar ? root.bar.foreground : Color.foreground
+                  color: root.bar ? root.bar.foreground : Commons.Color.foreground
                   font.family: root.bar ? root.bar.fontFamily : Style.font.family
                   font.pixelSize: Style.font.bodySmall
                   font.bold: true
@@ -2200,7 +2201,7 @@ Panel {
                   anchors.right: parent.right
                   anchors.verticalCenter: parent.verticalCenter
                   text: modelData.desc
-                  color: root.bar ? Qt.darker(root.bar.foreground, 1.4) : Color.muted
+                  color: root.bar ? Qt.darker(root.bar.foreground, 1.4) : Commons.Color.muted
                   font.family: root.bar ? root.bar.fontFamily : Style.font.family
                   font.pixelSize: Style.font.bodySmall
                 }
